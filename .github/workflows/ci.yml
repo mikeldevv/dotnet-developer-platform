@@ -1,0 +1,20 @@
+name: Template validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: bash scripts/bootstrap.sh Orders.Api
+      - name: Smoke check generated service
+        run: |
+          dotnet run --no-build --project generated/Orders.Api --urls http://localhost:5081 > /tmp/service.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/service.log' EXIT
+          for i in $(seq 1 30); do curl -fsS http://localhost:5081/health && break; sleep 1; done
+          curl -fsS http://localhost:5081/health

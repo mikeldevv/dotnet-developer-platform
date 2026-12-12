@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "",
+  "classifications": [
+    "Web",
+    "API"
+  ],
+  "identity": "Engineering.ReliableApi",
+  "name": "Reliable API starter",
+  "shortName": "reliable-api",
+  "sourceName": "ReliableApi",
+  "preferNameDirectory": true,
+  "sources": [
+    {
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        ".template.config/**"
+      ]
+    }
+  ]
+}
